@@ -78,6 +78,13 @@ const categorySlugs = ["customer-insights", "startups", "uncategorized"];
 const staffSlugs = ["navinder-kaplish", "preethi-hari", "shreyas-ananth"];
 
 const nextConfig: NextConfig = {
+  images: {
+    // Serve images straight from /public instead of through /_next/image.
+    // Vercel returns 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED from the
+    // optimizer once the account's image quota is used up, which breaks every
+    // image that isn't already cached.
+    unoptimized: true,
+  },
   async redirects() {
     return [
       // ── Services: exact slug matches ──────────────────────────────
