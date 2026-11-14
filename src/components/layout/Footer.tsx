@@ -84,6 +84,20 @@ export function Footer() {
         <Container className="flex flex-col items-start justify-between gap-4 py-6 text-sm text-muted md:flex-row md:items-center">
           <p>
             © {year} {site.name}. All rights reserved.
+            <span className="ml-3 text-xs">
+              Website by{" "}
+              <a href="https://radlabs.tech/" className="transition-colors hover:text-ink">
+                Radlabs
+              </a>
+              {" · "}
+              <a href="https://radlabs.design/" className="transition-colors hover:text-ink">
+                Radlabs Design
+              </a>
+              {" · "}
+              <a href="https://nexasi.finance/" className="transition-colors hover:text-ink">
+                NexaSI
+              </a>
+            </span>
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
