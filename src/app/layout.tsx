@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieBar } from "@/components/layout/CookieBar";
+import { Analytics } from "@/components/layout/Analytics";
 import { site } from "@/content/site";
 
 const inter = Inter({
@@ -94,6 +95,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieBar />
+        <Analytics />
       </body>
     </html>
   );

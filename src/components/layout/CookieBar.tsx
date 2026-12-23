@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Close } from "@/components/ui/icons";
 
-const STORAGE_KEY = "beam-cookie-consent";
+export const STORAGE_KEY = "beam-cookie-consent";
+
+/**
+ * Fired on `window` when the visitor accepts or declines, so listeners (e.g.
+ * Analytics) can start or stay off immediately, without a page reload.
+ */
+export const CONSENT_EVENT = "beam-consent-change";
 
 /**
  * GDPR-style cookie notice. Dismissible. No tracking is wired, this only
@@ -28,6 +34,7 @@ export function CookieBar() {
     } catch {
       /* storage unavailable, dismiss for this session only */
     }
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setVisible(false);
   };
 

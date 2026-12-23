@@ -35,7 +35,7 @@ export const legalDocs: Record<string, LegalDoc> = {
       "This Cookie Policy describes how this website uses cookies and similar technologies.",
     sections: [
       { heading: "Essential cookies", body: "We use a small number of essential cookies required for the site to function, including remembering your cookie-consent choice." },
-      { heading: "Analytics", body: "No third-party tracking or analytics cookies are currently wired into this site. Should that change, this policy will be updated and consent obtained." },
+      { heading: "Analytics", body: "With your consent we use Google Tag Manager, which loads Google Analytics, to understand how this site is used. These set cookies in your browser and are loaded only after you select Accept in our cookie notice. If you decline, or dismiss the notice without choosing, no analytics scripts are loaded and no analytics cookies are set. You can withdraw consent at any time by clearing this site's stored data in your browser settings." },
       { heading: "Managing cookies", body: "You can control and delete cookies through your browser settings at any time." },
       { heading: "Review", body: reviewNote },
     ],
