@@ -61,6 +61,7 @@ export const metadata: Metadata = {
     title: `${site.name}, Governance, Risk & Compliance Consultancy`,
     description: site.description,
   },
+  verification: { google: "qA3NyWNTevdtie1Y1js_OfYit-2YQ7Bswwf-u4y-26k" },
   robots: {
     index: true,
     follow: true,
