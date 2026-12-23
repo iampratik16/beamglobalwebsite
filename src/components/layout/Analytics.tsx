@@ -4,8 +4,23 @@ import Script from "next/script";
 import { useEffect, useState } from "react";
 import { CONSENT_EVENT, STORAGE_KEY } from "@/components/layout/CookieBar";
 
-// Inlined at build time. Unset (local dev, preview deploys) => GTM never loads.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// Public by design: the container id is visible in every visitor's page
+// source, so there is nothing to protect by moving it to an env var, and
+// inlining it means no dashboard config to forget on a future deploy.
+const GTM_ID = "GTM-M2RR2FD3";
+
+/**
+ * Keep local dev and Vercel preview deploys out of the analytics property.
+ * Deliberately a denylist, not an allowlist of production hosts: if a new
+ * domain is added, this fails towards collecting data rather than silently
+ * collecting none.
+ */
+function isTrackableHost() {
+  const h = window.location.hostname;
+  if (h === "localhost" || h === "127.0.0.1" || h === "[::1]") return false;
+  if (h.endsWith(".vercel.app")) return false;
+  return true;
+}
 
 /**
  * Remove the cookies Google's tags set. Blocking the container stops new
@@ -54,14 +69,14 @@ export function Analytics() {
         accepted = false; // storage blocked => treat as no consent
       }
       if (!accepted) clearGoogleCookies();
-      setConsented(accepted);
+      setConsented(accepted && isTrackableHost());
     };
     read();
     window.addEventListener(CONSENT_EVENT, read);
     return () => window.removeEventListener(CONSENT_EVENT, read);
   }, []);
 
-  if (!GTM_ID || !consented) return null;
+  if (!consented) return null;
 
   // Official GTM snippet. The gtm.start push must happen before gtm.js loads:
   // the container's own Page View trigger keys off that event.
