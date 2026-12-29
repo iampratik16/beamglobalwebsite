@@ -7,6 +7,7 @@ import { CTABand } from "@/components/ui/CTABand";
 import { Mail, MapPin, Linkedin } from "@/components/ui/icons";
 import { pageMetadata } from "@/lib/seo";
 import { teamSlugs, getTeamMember } from "@/content/team";
+import { site } from "@/content/site";
 
 const ORG = "Beam Global Services";
 
@@ -64,8 +65,41 @@ export default async function TeamMemberPage({
   const member = getTeamMember(slug);
   if (!member) notFound();
 
+  // Person schema. Every value is read from the team record; nothing is
+  // asserted that the profile does not already state on the page.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.role,
+    description: member.summary,
+    image: `${site.url}${member.photo}`,
+    url: `${site.url}/team/${member.slug}`,
+    worksFor: { "@type": "Organization", name: site.name, url: site.url },
+    workLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: member.location,
+        addressCountry: member.country,
+      },
+    },
+    knowsAbout: member.areasOfFocus,
+    // No alumniOf: `education` is stored as "Degree, Institution"
+    // ("MBA, London Business School"), so emitting each entry as an
+    // organisation name would assert a school that does not exist. The degree
+    // is already stated as text on the profile. Add it here only once the data
+    // separates institution from qualification.
+    ...(member.linkedin ? { sameAs: [member.linkedin] } : {}),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <div className="bg-paper pt-28 md:pt-32">
         <Container>
           <Breadcrumbs
